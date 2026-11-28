@@ -107,15 +107,14 @@ function HomePage() {
         <footer className="content-section contact-section" id="contact">
           <h2 id="contact-title">Contact</h2>
           <nav className="social-icons contact-icons" aria-label="Contact and social links">
-            <a href="mailto:adhirajsingh2.9.07@gmail.com" aria-label="Email Adhiraj Singh Gmail" data-tooltip="adhirajsingh2.9.07@gmail.com"><img src="/logos/mail.svg" alt="" width="24" height="24" /></a>
             <a href="mailto:25je0608@iitism.ac.in" aria-label="Email Adhiraj Singh IIT ISM" data-tooltip="25je0608@iitism.ac.in"><img src="/logos/mail.svg" alt="" width="24" height="24" /></a>
             <a href="https://github.com/adhiirraj" aria-label="GitHub" data-tooltip="GitHub" target="_blank" rel="noopener noreferrer"><img src="/logos/github.svg" alt="" width="24" height="24" /></a>
             <a href="https://www.instagram.com/adhiirraj/" aria-label="Instagram" data-tooltip="Instagram" target="_blank" rel="noopener noreferrer"><img src="/logos/instagram.svg" alt="" width="24" height="24" /></a>
             <a href="https://www.linkedin.com/in/adhiirraj/" aria-label="LinkedIn" data-tooltip="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="/logos/linkedin.svg" alt="" width="24" height="24" /></a>
             <a href="https://x.com/25je0608" aria-label="X" data-tooltip="X" target="_blank" rel="noopener noreferrer"><img src="/logos/x.svg" alt="" width="24" height="24" /></a>
             <a href="https://www.youtube.com/@adhiirraj" aria-label="YouTube" data-tooltip="YouTube" target="_blank" rel="noopener noreferrer"><img src="/logos/youtube.svg" alt="" width="24" height="24" /></a>
-            <a href="https://letterboxd.com/adhiirraj/" aria-label="Letterboxd" data-tooltip="Letterboxd" target="_blank" rel="noopener noreferrer"><img src="/logos/letterboxd.svg" alt="" width="24" height="24" /></a>
             <button className="social-copy-button" type="button" aria-label={discordCopied ? 'Copied Discord username to clipboard' : 'Copy Discord username adihhraj'} data-tooltip={discordCopied ? 'Copied Discord username' : 'Discord'} aria-live="polite" onClick={copyDiscordUsername}><img src="/logos/discord.svg" alt="" width="24" height="24" /></button>
+            <a href="https://letterboxd.com/adhiirraj/" aria-label="Letterboxd" data-tooltip="Letterboxd" target="_blank" rel="noopener noreferrer"><img src="/logos/letterboxd.svg" alt="" width="24" height="24" /></a>
             <a href="https://podiu.ms/adhiirraj" aria-label="Podiums" data-tooltip="Podiums" target="_blank" rel="noopener noreferrer"><img className="podiums-logo" src="/logos/podiums.svg" alt="" width="24" height="24" /></a>
           </nav>
         </footer>
@@ -218,7 +217,6 @@ function AlbumWall() {
   return (
     <main className="album-wall-page">
       <h1>Music I love right now</h1>
-      {loading && <p className="album-wall-message">Loading album covers…</p>}
       {!loading && failed && <p className="album-wall-message">The album wall could not be loaded. Please try again later.</p>}
       {!loading && !failed && albums.length === 0 && <p className="album-wall-message">The playlist is being synced. Check back shortly.</p>}
       <div className="album-wall-grid">
@@ -235,7 +233,6 @@ function AlbumWall() {
           </figure>
         ))}
       </div>
-      <a className="playlist-link" href="https://open.spotify.com/playlist/37i9dQZF1Epp7akT4x0KST" target="_blank" rel="noreferrer">Open playlist on Spotify</a>
     </main>
   );
 }
