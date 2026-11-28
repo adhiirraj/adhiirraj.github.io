@@ -64,6 +64,22 @@ function navigateFromNav(event) {
 }
 
 function HomePage() {
+  const [discordCopied, setDiscordCopied] = React.useState(false);
+  const discordToastTimer = React.useRef(null);
+
+  React.useEffect(() => () => window.clearTimeout(discordToastTimer.current), []);
+
+  async function copyDiscordUsername() {
+    try {
+      await navigator.clipboard.writeText('adihhraj');
+      setDiscordCopied(true);
+      window.clearTimeout(discordToastTimer.current);
+      discordToastTimer.current = window.setTimeout(() => setDiscordCopied(false), 2200);
+    } catch (error) {
+      console.error('Could not copy the Discord username:', error);
+    }
+  }
+
   return (
     <>
       <Navigation current="index.html" />
@@ -80,7 +96,7 @@ function HomePage() {
         <section className="tech-home" id="technical-skills" aria-labelledby="skills-title">
           <header className="tech-intro"><h2 id="skills-title">Tech Stack</h2></header>
           <section className="logo-strip" aria-label="Selected technologies">
-            {logoSkills.map(([name, icon]) => <span className="tech-logo" key={name} tabIndex="0" aria-label={name} data-tooltip={name}><img src={icon === 'css3' ? '/logos/css3.svg' : `https://cdn.simpleicons.org/${icon}/F0EFED`} alt="" loading="lazy" /></span>)}
+            {logoSkills.map(([name, icon]) => <span className="tech-logo" key={name} tabIndex="0" aria-label={name} data-tooltip={name}><img src={icon === 'css3' || icon === 'matlab' ? `/logos/${icon}.svg` : `https://cdn.simpleicons.org/${icon}/F0EFED`} alt="" loading="lazy" /></span>)}
           </section>
           <div className="skill-columns">
             <section className="skill-discipline"><h2>Software &amp; technology</h2>{skillGroups.slice(0, 5).map(g => <SkillGroup key={g.title} title={g.title}>{g.text}</SkillGroup>)}</section>
@@ -91,13 +107,16 @@ function HomePage() {
         <footer className="content-section contact-section" id="contact">
           <h2 id="contact-title">Contact</h2>
           <nav className="social-icons contact-icons" aria-label="Contact and social links">
-            <a href="mailto:adhirajsingh2.9.07@gmail.com" aria-label="Email Adhiraj Singh Gmail" title="adhirajsingh2.9.07@gmail.com"><img src="/logos/mail.svg" alt="" width="24" height="24" /></a>
-            <a href="mailto:25je0608@iitism.ac.in" aria-label="Email Adhiraj Singh IIT ISM" title="25je0608@iitism.ac.in"><img src="/logos/mail.svg" alt="" width="24" height="24" /></a>
-            <a href="https://github.com/adhiirraj" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><img src="/logos/github.svg" alt="" width="24" height="24" /></a>
-            <a href="https://www.instagram.com/adhiirraj/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="/logos/instagram.svg" alt="" width="24" height="24" /></a>
-            <a href="https://www.linkedin.com/in/adhiirraj/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="/logos/linkedin.svg" alt="" width="24" height="24" /></a>
-            <a href="https://x.com/25je0608" aria-label="X" target="_blank" rel="noopener noreferrer"><img src="/logos/x.svg" alt="" width="24" height="24" /></a>
-            <a href="https://www.youtube.com/@adhiirraj" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><img src="/logos/youtube.svg" alt="" width="24" height="24" /></a>
+            <a href="mailto:adhirajsingh2.9.07@gmail.com" aria-label="Email Adhiraj Singh Gmail" data-tooltip="adhirajsingh2.9.07@gmail.com"><img src="/logos/mail.svg" alt="" width="24" height="24" /></a>
+            <a href="mailto:25je0608@iitism.ac.in" aria-label="Email Adhiraj Singh IIT ISM" data-tooltip="25je0608@iitism.ac.in"><img src="/logos/mail.svg" alt="" width="24" height="24" /></a>
+            <a href="https://github.com/adhiirraj" aria-label="GitHub" data-tooltip="GitHub" target="_blank" rel="noopener noreferrer"><img src="/logos/github.svg" alt="" width="24" height="24" /></a>
+            <a href="https://www.instagram.com/adhiirraj/" aria-label="Instagram" data-tooltip="Instagram" target="_blank" rel="noopener noreferrer"><img src="/logos/instagram.svg" alt="" width="24" height="24" /></a>
+            <a href="https://www.linkedin.com/in/adhiirraj/" aria-label="LinkedIn" data-tooltip="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="/logos/linkedin.svg" alt="" width="24" height="24" /></a>
+            <a href="https://x.com/25je0608" aria-label="X" data-tooltip="X" target="_blank" rel="noopener noreferrer"><img src="/logos/x.svg" alt="" width="24" height="24" /></a>
+            <a href="https://www.youtube.com/@adhiirraj" aria-label="YouTube" data-tooltip="YouTube" target="_blank" rel="noopener noreferrer"><img src="/logos/youtube.svg" alt="" width="24" height="24" /></a>
+            <a href="https://letterboxd.com/adhiirraj/" aria-label="Letterboxd" data-tooltip="Letterboxd" target="_blank" rel="noopener noreferrer"><img src="/logos/letterboxd.svg" alt="" width="24" height="24" /></a>
+            <button className="social-copy-button" type="button" aria-label={discordCopied ? 'Copied Discord username to clipboard' : 'Copy Discord username adihhraj'} data-tooltip={discordCopied ? 'Copied Discord username' : 'Discord'} aria-live="polite" onClick={copyDiscordUsername}><img src="/logos/discord.svg" alt="" width="24" height="24" /></button>
+            <a href="https://podiu.ms/adhiirraj" aria-label="Podiums" data-tooltip="Podiums" target="_blank" rel="noopener noreferrer"><img className="podiums-logo" src="/logos/podiums.svg" alt="" width="24" height="24" /></a>
           </nav>
         </footer>
       </main>
@@ -120,7 +139,36 @@ function SimplePage({ title, description, current }) {
               <h2><a href="https://unisteno.adhiirraj.me/" target="_blank" rel="noopener noreferrer">UniSteno <span aria-hidden="true">↗</span></a></h2>
               <p className="project-subtitle">Universal Steganography Toolkit</p>
               <p className="project-description">UniSteno automatically detects file types—including images, audio, video, and documents—and applies tailored steganalysis such as LSB checks, metadata anomaly scans, and appended-data detection. It also supports embedding or extracting hidden data.</p>
-              <a className="project-visit" href="https://unisteno.adhiirraj.me/" target="_blank" rel="noopener noreferrer">Visit UniSteno</a>
+              <div className="project-links">
+                <a className="project-visit" href="https://unisteno.adhiirraj.me/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                <a className="project-visit" href="https://github.com/adhiirraj/UniSteno" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+          <article className="unisteno-entry spearchat-entry">
+            <img className="unisteno-preview" src="/spearchat.png" alt="SpearChat encrypted chat interface with room navigation, messages, and members and shared media panels" />
+            <div className="unisteno-copy">
+              <p className="project-kicker">Featured project</p>
+              <h2><a href="https://spearchat.adhiirraj.me" target="_blank" rel="noopener noreferrer">SpearChat <span aria-hidden="true">↗</span></a></h2>
+              <p className="project-subtitle">Post-Quantum Secure Messaging Platform</p>
+              <p className="project-description">A real-time messaging platform with end-to-end encryption, combining ML-KEM-768 key encapsulation and ML-DSA-65 signatures. Supports encrypted direct messages and rooms, fingerprint verification, and encrypted key backups.</p>
+              <div className="project-links">
+                <a className="project-visit" href="https://spearchat.adhiirraj.me" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                <a className="project-visit" href="https://github.com/adhiirraj/SpearChat" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+          <article className="unisteno-entry astc-entry">
+            <img className="unisteno-preview" src="/astc.png" alt="ASTC website homepage showing its starfield and orbital hero design" />
+            <div className="unisteno-copy">
+              <p className="project-kicker">Contributed in</p>
+              <h2><a href="https://astc.nvcti.in" target="_blank" rel="noopener noreferrer">Aeronautics and Space Technology Club <span aria-hidden="true">↗</span></a></h2>
+              <p className="project-subtitle">ASTC · IIT (ISM) Dhanbad</p>
+              <p className="project-description">Website showcasing ASTC’s aerospace initiatives, research, projects, events, members, and collaborations at IIT (ISM) Dhanbad.</p>
+              <div className="project-links">
+                <a className="project-visit" href="https://astc.nvcti.in" target="_blank" rel="noopener noreferrer">Live website ↗</a>
+                <a className="project-visit" href="https://github.com/ASTC-IITISMDHANBAD/ASTC-Website" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
             </div>
           </article>
         </main> : <main className="simple-page">
@@ -180,8 +228,9 @@ function AlbumWall() {
               <img src={album.image} alt={`${album.title} by ${album.artist}`} loading="lazy" />
             </a>
             <figcaption>
-              <strong>{album.title}</strong>
-              <span>{album.artist}</span>
+              <span className="album-song-list">{(album.songs || [{ title: album.title, spotifyUrl: album.spotifyUrl }]).map(song => <a key={song.spotifyUrl} href={song.spotifyUrl} target="_blank" rel="noopener noreferrer">{song.title}</a>)}</span>
+              <a className="album-name" href={album.albumUrl || album.spotifyUrl} target="_blank" rel="noopener noreferrer">{album.title}</a>
+              <span className="album-artist">by <a href={album.artistUrl || album.spotifyUrl} target="_blank" rel="noopener noreferrer">{album.artist}</a></span>
             </figcaption>
           </figure>
         ))}

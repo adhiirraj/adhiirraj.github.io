@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,7 +123,31 @@ def add_artwork(track: dict[str, str]) -> dict[str, str] | None:
         if not isinstance(image_url, str) or not image_url.startswith("https://"):
             logging.warning("Spotify returned no artwork for %s — %s", track["title"], track["artist"])
             return None
-        return {**track, "image": image_url}
+        search_url = "https://itunes.apple.com/search?" + urlencode(
+            {"term": f"{track['title']} {track['artist']}", "entity": "song", "limit": 8}
+        )
+        album_title = track["title"]
+        album_artist = track["artist"]
+        try:
+            search = json.loads(read_url(search_url, accept="application/json").decode("utf-8"))
+            results = search.get("results", [])
+            match = next(
+                (item for item in results if item.get("trackName", "").casefold() == track["title"].casefold()),
+                results[0] if results else None,
+            )
+            if match:
+                album_title = match.get("collectionName") or album_title
+                album_artist = match.get("artistName") or album_artist
+        except Exception as error:
+            logging.warning("Could not resolve album name for %s: %s", track["title"], error)
+        return {
+            **track,
+            "image": image_url,
+            "album": album_title,
+            "albumArtist": album_artist,
+            "albumUrl": "https://open.spotify.com/search/" + quote(f"{album_title} {album_artist} album"),
+            "artistUrl": "https://open.spotify.com/search/" + quote(f"{album_artist} artist"),
+        }
     except Exception as error:  # A single unavailable track should not block the others.
         logging.warning("Could not resolve artwork for %s: %s", track["title"], error)
         return None
@@ -133,8 +157,8 @@ def build_album_list(tracks: list[dict[str, str]]) -> list[dict[str, str]]:
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
         resolved = list(executor.map(add_artwork, tracks))
 
-    albums: list[dict[str, str]] = []
-    seen_covers: set[str] = set()
+    albums: list[dict[str, object]] = []
+    cover_indexes: dict[str, int] = {}
     for track in resolved:
         if not track:
             continue
@@ -142,10 +166,20 @@ def build_album_list(tracks: list[dict[str, str]]) -> list[dict[str, str]]:
         # Spotify can serve the same artwork ID from different CDN hostnames.
         # Deduplicate on the artwork path, not the full URL.
         artwork_id = urlsplit(track["image"]).path.rsplit("/", 1)[-1]
-        if artwork_id in seen_covers:
+        if artwork_id in cover_indexes:
+            album = albums[cover_indexes[artwork_id]]
+            album["songs"].append({"title": track["title"], "spotifyUrl": track["spotifyUrl"]})
             continue
-        seen_covers.add(artwork_id)
-        albums.append(track)
+        cover_indexes[artwork_id] = len(albums)
+        albums.append({
+            "id": artwork_id,
+            "title": track["album"],
+            "artist": track["albumArtist"],
+            "image": track["image"],
+            "albumUrl": track["albumUrl"],
+            "artistUrl": track["artistUrl"],
+            "songs": [{"title": track["title"], "spotifyUrl": track["spotifyUrl"]}],
+        })
 
     if not albums:
         raise RuntimeError("Spotify returned no usable album artwork; existing data was left untouched")
