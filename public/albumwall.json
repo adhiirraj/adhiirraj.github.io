@@ -1,22 +1,8 @@
 {
   "playlistId": "37i9dQZF1Epp7akT4x0KST",
   "playlistUrl": "https://open.spotify.com/playlist/37i9dQZF1Epp7akT4x0KST",
-  "updatedAt": "2026-11-30T08:53:42Z",
+  "updatedAt": "2026-12-01T16:31:17Z",
   "tracks": [
-    {
-      "id": "ab67616d00001e023db57df610057ad23fd54de1",
-      "title": "Beta",
-      "artist": "Peter Cat Recording Co.",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023db57df610057ad23fd54de1",
-      "albumUrl": "https://open.spotify.com/search/Beta%20Peter%20Cat%20Recording%20Co.%20album",
-      "artistUrl": "https://open.spotify.com/search/Peter%20Cat%20Recording%20Co.%20artist",
-      "songs": [
-        {
-          "title": "Flowers R. Blooming",
-          "spotifyUrl": "https://open.spotify.com/track/5JInU1luIwpnMRU2DDollP"
-        }
-      ]
-    },
     {
       "id": "ab67616d00001e02092dea6868d91438b5e05688",
       "title": "Ed TV (Music from the Motion Picture)",
@@ -35,7 +21,7 @@
       "id": "ab67616d00001e02631595248a8dcbd3fda86368",
       "title": "Superpower 2020",
       "artist": "Lifafa",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02631595248a8dcbd3fda86368",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02631595248a8dcbd3fda86368",
       "albumUrl": "https://open.spotify.com/search/Superpower%202020%20Lifafa%20album",
       "artistUrl": "https://open.spotify.com/search/Lifafa%20artist",
       "songs": [
@@ -46,10 +32,6 @@
         {
           "title": "Irradon",
           "spotifyUrl": "https://open.spotify.com/track/4oJgdKTbVXgrBynnLBHRI3"
-        },
-        {
-          "title": "Wahin Ka Wahin",
-          "spotifyUrl": "https://open.spotify.com/track/4ezXXcPdzmOwjfBTR3m2Zg"
         },
         {
           "title": "Mann Ki Baat",
@@ -84,30 +66,12 @@
           "spotifyUrl": "https://open.spotify.com/track/1Bc7SsZAi9Z2beccQmdJUs"
         },
         {
-          "title": "Flies",
-          "spotifyUrl": "https://open.spotify.com/track/0R6TphpioJDIQTjj3iQscp"
-        },
-        {
           "title": "I'm Home",
           "spotifyUrl": "https://open.spotify.com/track/5HsSzYftPuyM5d5vt0yi2o"
         },
         {
           "title": "Happiness",
           "spotifyUrl": "https://open.spotify.com/track/5dRDBdn5O0oV4JzqVeWC5V"
-        }
-      ]
-    },
-    {
-      "id": "ab67616d00001e021753ec3c9892c5667b45267e",
-      "title": "W.A.E",
-      "artist": "Begum",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021753ec3c9892c5667b45267e",
-      "albumUrl": "https://open.spotify.com/search/W.A.E%20Begum%20album",
-      "artistUrl": "https://open.spotify.com/search/Begum%20artist",
-      "songs": [
-        {
-          "title": "All My Friends Are Sluts",
-          "spotifyUrl": "https://open.spotify.com/track/0Z2Cwcf8Yc2RgIAkPb5kZO"
         }
       ]
     },
@@ -143,7 +107,7 @@
       "id": "ab67616d00001e02db88abf0fe30030cf30c3a87",
       "title": "Bismillah",
       "artist": "Peter Cat Recording Co.",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02db88abf0fe30030cf30c3a87",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02db88abf0fe30030cf30c3a87",
       "albumUrl": "https://open.spotify.com/search/Bismillah%20Peter%20Cat%20Recording%20Co.%20album",
       "artistUrl": "https://open.spotify.com/search/Peter%20Cat%20Recording%20Co.%20artist",
       "songs": [
@@ -157,7 +121,7 @@
       "id": "ab67616d00001e02a984128a3cb19da4957c59b6",
       "title": "Ghar: Sounds Of Raw Mango",
       "artist": "Lifafa",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a984128a3cb19da4957c59b6",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a984128a3cb19da4957c59b6",
       "albumUrl": "https://open.spotify.com/search/Ghar%3A%20Sounds%20Of%20Raw%20Mango%20Lifafa%20album",
       "artistUrl": "https://open.spotify.com/search/Lifafa%20artist",
       "songs": [
@@ -199,7 +163,7 @@
       "id": "ab67616d00001e0278c184a0c04290ccc4e95a5f",
       "title": "Are You Ok?",
       "artist": "Begum",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0278c184a0c04290ccc4e95a5f",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0278c184a0c04290ccc4e95a5f",
       "albumUrl": "https://open.spotify.com/search/Are%20You%20Ok%3F%20Begum%20album",
       "artistUrl": "https://open.spotify.com/search/Begum%20artist",
       "songs": [
@@ -213,7 +177,7 @@
       "id": "ab67616d00001e024d03bf681a0b658b97452db3",
       "title": "Kaafizyada",
       "artist": "Nanku",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024d03bf681a0b658b97452db3",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024d03bf681a0b658b97452db3",
       "albumUrl": "https://open.spotify.com/search/Kaafizyada%20Nanku%20album",
       "artistUrl": "https://open.spotify.com/search/Nanku%20artist",
       "songs": [
@@ -227,7 +191,7 @@
       "id": "ab67616d00001e0229c6373642e7c0798a77df13",
       "title": "Neelay - Single",
       "artist": "Dizlaw",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0229c6373642e7c0798a77df13",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0229c6373642e7c0798a77df13",
       "albumUrl": "https://open.spotify.com/search/Neelay%20-%20Single%20Dizlaw%20album",
       "artistUrl": "https://open.spotify.com/search/Dizlaw%20artist",
       "songs": [
@@ -239,11 +203,11 @@
     },
     {
       "id": "ab67616d00001e0242a82cd579641b661a9f0298",
-      "title": "BURE DIN - Single",
-      "artist": "AswaAl & harshh",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0242a82cd579641b661a9f0298",
-      "albumUrl": "https://open.spotify.com/search/BURE%20DIN%20-%20Single%20AswaAl%20%26%20harshh%20album",
-      "artistUrl": "https://open.spotify.com/search/AswaAl%20%26%20harshh%20artist",
+      "title": "Bure Din - Single",
+      "artist": "Yuvv",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0242a82cd579641b661a9f0298",
+      "albumUrl": "https://open.spotify.com/search/Bure%20Din%20-%20Single%20Yuvv%20album",
+      "artistUrl": "https://open.spotify.com/search/Yuvv%20artist",
       "songs": [
         {
           "title": "Bure Din",
@@ -269,7 +233,7 @@
       "id": "ab67616d00001e02b4c9a28f180cae2dbc247184",
       "title": "Grounded in Space",
       "artist": "Advaita",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b4c9a28f180cae2dbc247184",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b4c9a28f180cae2dbc247184",
       "albumUrl": "https://open.spotify.com/search/Grounded%20in%20Space%20Advaita%20album",
       "artistUrl": "https://open.spotify.com/search/Advaita%20artist",
       "songs": [
@@ -280,24 +244,10 @@
       ]
     },
     {
-      "id": "ab67616d00001e02ec6cf976f6aaa945eb8a3b05",
-      "title": "Cornershop & the Double-O Groove Of",
-      "artist": "Cornershop",
-      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ec6cf976f6aaa945eb8a3b05",
-      "albumUrl": "https://open.spotify.com/search/Cornershop%20%26%20the%20Double-O%20Groove%20Of%20Cornershop%20album",
-      "artistUrl": "https://open.spotify.com/search/Cornershop%20artist",
-      "songs": [
-        {
-          "title": "Double Decker Eyelashes",
-          "spotifyUrl": "https://open.spotify.com/track/7a0ldtXayvWdM98FOIOe5c"
-        }
-      ]
-    },
-    {
       "id": "ab67616d00001e028935e12bfebdaa2fb9092b99",
       "title": "Hindustani Rascal",
       "artist": "MALFNKTION",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028935e12bfebdaa2fb9092b99",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e028935e12bfebdaa2fb9092b99",
       "albumUrl": "https://open.spotify.com/search/Hindustani%20Rascal%20MALFNKTION%20album",
       "artistUrl": "https://open.spotify.com/search/MALFNKTION%20artist",
       "songs": [
@@ -325,7 +275,7 @@
       "id": "ab67616d00001e024c770dce8054b96d1febfb42",
       "title": "hASHISHBHAI",
       "artist": "Dhanji, RASLA",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024c770dce8054b96d1febfb42",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024c770dce8054b96d1febfb42",
       "albumUrl": "https://open.spotify.com/search/hASHISHBHAI%20Dhanji%2C%20RASLA%20album",
       "artistUrl": "https://open.spotify.com/search/Dhanji%2C%20RASLA%20artist",
       "songs": [
@@ -339,7 +289,7 @@
       "id": "ab67616d00001e02da7b326bd7ffa7b6b95b0660",
       "title": "In the Court of the Crimson King (Expanded Edition)",
       "artist": "King Crimson",
-      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02da7b326bd7ffa7b6b95b0660",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02da7b326bd7ffa7b6b95b0660",
       "albumUrl": "https://open.spotify.com/search/In%20the%20Court%20of%20the%20Crimson%20King%20%28Expanded%20Edition%29%20King%20Crimson%20album",
       "artistUrl": "https://open.spotify.com/search/King%20Crimson%20artist",
       "songs": [
