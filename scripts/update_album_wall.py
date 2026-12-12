@@ -1,11 +1,3 @@
-#!/usr/bin/env python3
-"""Refresh the public Spotify playlist album wall.
-
-Spotify's public playlist embed supplies current track URIs and names. The
-public oEmbed endpoint supplies each track's artwork URL, so no API secret is
-needed and no credentials are written to the generated JSON.
-"""
-
 from __future__ import annotations
 
 import concurrent.futures
