@@ -13,10 +13,8 @@ const pages = {
 function Navigation({ current }) {
   const links = [
     ['Album Wall', 'albumwall.html'],
-    ['Filmmaking', 'filmmaking.html'],
     ['Home', 'index.html'],
     ['Projects', 'projects.html'],
-    ['Scrapbook', 'credits.html'],
   ];
   React.useLayoutEffect(() => {
     const nav = document.querySelector('.site-nav');
@@ -241,8 +239,7 @@ function AlbumWall() {
 const logoSkills = [
   ['Python', 'python'], ['C', 'c'], ['JavaScript', 'javascript'], ['Bash', 'gnubash'],
   ['HTML5', 'html5'], ['CSS3', 'css3'], ['Wireshark', 'wireshark'], ['Linux', 'linux'],
-  ['Flask', 'flask'], ['FastAPI', 'fastapi'], ['NumPy', 'numpy'], ['SciPy', 'scipy'],
-  ['pandas', 'pandas'], ['scikit-learn', 'scikitlearn'], ['MATLAB', 'matlab'],
+  ['MATLAB', 'matlab'],
   ['RISC-V', 'riscv'], ['Git', 'git'], ['GitHub', 'github'], ['Docker', 'docker'], ['FFmpeg', 'ffmpeg'],
 ];
 
@@ -251,14 +248,14 @@ function SkillGroup({ title, children }) {
 }
 
 const skillGroups = [
-    { title: 'Programming languages', text: 'Python · C · JavaScript · Bash · HTML5 · CSS3' },
-    { title: 'Cybersecurity & digital forensics', text: 'Steganography · Steganalysis · Digital Forensics · Network Traffic Analysis · Wireshark · Scapy · tshark · tcpdump · IPsec · IKEv2 · ESP · PCAP / PCAPNG Analysis · File Format Analysis' },
-    { title: 'Cryptography & secure systems', text: 'ML-KEM-512 (CRYSTALS-Kyber) · ML-DSA-44 (CRYSTALS-Dilithium) · AES-256-GCM · AES-CBC · ECDH (P-256) · wolfSSL · wolfCrypt · PyCryptodome' },
-    { title: 'Backend & web', text: 'Flask · FastAPI · REST APIs · WebSockets · SQLite · Vanilla JavaScript · Bootstrap 5 · Tailwind CSS' },
-    { title: 'AI, data & scientific computing', text: 'NumPy · SciPy · pandas · scikit-learn · Random Forest Classification · MATLAB · Matplotlib' },
-    { title: 'Embedded systems & hardware', text: 'RISC-V · VexRiscv · LiteX · LiteEth · Verilator · Bare-metal C · GCC · GNU Make' },
+    { title: 'Programming Languages', text: 'Python · C · JavaScript · Bash · HTML5 · CSS3 · TypeScript' },
+    { title: 'Backend & Web Development', text: 'Flask · FastAPI · REST APIs · WebSockets · SQLite · PostgreSQL · React · Bootstrap · Tailwind CSS' },
+    { title: 'Cybersecurity & Digital Forensics', text: 'Wireshark · Scapy · tshark · tcpdump · FFmpeg · Steganography · Steganalysis · PCAP Analysis · IPsec · IKEv2' },
+    { title: 'Cryptography & Secure Systems', text: 'PyCryptodome · wolfSSL · wolfCrypt · AES-256-GCM · ML-KEM · ML-DSA · ECDH' },
+    { title: 'Scientific Computing & Machine Learning', text: 'NumPy · SciPy · pandas · scikit-learn · MATLAB · Matplotlib' },
+    { title: 'Embedded Systems & Hardware', text: 'RISC-V · VexRiscv · LiteX · LiteEth · Verilator · Bare-metal C' },
     { title: 'Chemical & aerospace engineering', text: 'COMSOL Multiphysics · SimScale · MATLAB · OpenRocket · NASA CEA' },
-    { title: 'Development & infrastructure', text: 'Git · GitHub · GitHub Actions · Docker · Docker Compose · Linux · pytest · Ruff · mypy · FFmpeg' },
+    { title: 'Development & Infrastructure', text: 'Git · GitHub · GitHub Actions · Docker · Docker Compose · Linux · pytest · Ruff · mypy · Vite' },
   ];
 
 function SiteBackground() {
