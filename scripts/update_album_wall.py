@@ -162,9 +162,6 @@ def build_album_list(tracks: list[dict[str, str]]) -> list[dict[str, str]]:
     for track in resolved:
         if not track:
             continue
-        # Spotify returns the same thumbnail URL for tracks on the same album.
-        # Spotify can serve the same artwork ID from different CDN hostnames.
-        # Deduplicate on the artwork path, not the full URL.
         artwork_id = urlsplit(track["image"]).path.rsplit("/", 1)[-1]
         if artwork_id in cover_indexes:
             album = albums[cover_indexes[artwork_id]]
